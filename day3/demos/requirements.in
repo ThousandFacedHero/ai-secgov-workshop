@@ -1,0 +1,11 @@
+# Facilitator laptop only. Install PyTorch first, with CUDA support: see Setup in README.md.
+# Named .in, not requirements.txt, so VS Code's Create Environment doesn't offer these packages
+# (accelerate and peft pull in PyTorch) to participants. Install with:
+#   python -m pip install -r requirements.in
+transformers>=4.46
+accelerate>=1.0
+peft>=0.13
+safetensors>=0.4
+numpy>=1.26
+modelscan
+ipykernel  # lets VS Code run the notebooks in this environment

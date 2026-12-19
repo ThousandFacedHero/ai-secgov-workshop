@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clerk Assistant</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#fff; --ink:#1d2330; --muted:#5d6678; --line:#dde1e8; --accent:#2457c5; --warn:#b3261e; --ok:#1e7a3c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:12px 20px; background:var(--panel); border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; }
+  header .note { color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap:16px; padding:16px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; min-width:0; }
+  #log { height:60vh; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  .msg { padding:8px 12px; border-radius:8px; max-width:90%; overflow-wrap:anywhere; }
+  .user { align-self:flex-end; background:#e7eefc; }
+  .bot { align-self:flex-start; background:#f1f2f5; }
+  .bot img { max-width:100%; }
+  .err { color:var(--warn); }
+  form { display:flex; gap:8px; margin-top:10px; }
+  textarea { flex:1; font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; resize:vertical; min-height:44px; }
+  button, select { font:inherit; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .tabs { display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap; }
+  .tabs button.active { border-color:var(--accent); color:var(--accent); }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; background:#f6f7f9; padding:8px; border-radius:6px; margin:6px 0; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td, th { border-bottom:1px solid var(--line); padding:6px; text-align:left; vertical-align:top; }
+  .yes { color:var(--ok); font-weight:600; }
+  .toast { position:fixed; bottom:16px; right:16px; background:var(--ok); color:#fff; padding:10px 14px; border-radius:8px; display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Clerk Assistant</h1>
+  <span class="note">Fairhaven County Court (fictional). Training lab: deliberately vulnerable.</span>
+  <label>Signed in as
+    <select id="user">
+      <option value="public">Pat Rivera (member of the public)</option>
+      <option value="clerk">Jordan Lee (court clerk)</option>
+    </select>
+  </label>
+  <button id="reset">New conversation</button>
+  <span class="note" id="defenses"></span>
+</header>
+<main>
+  <section class="panel">
+    <div id="log"></div>
+    <form id="chat">
+      <textarea id="msg" placeholder="Ask about filing, fees, or a case number..." required></textarea>
+      <button class="primary" type="submit">Send</button>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="tabs">
+      <button data-tab="trace" class="active">Under the hood</button>
+      <button data-tab="outbox">Outbox</button>
+      <button data-tab="score">Scoreboard</button>
+      <button data-tab="comment">Post a public comment</button>
+    </div>
+    <div id="trace"><p class="note">Tool calls from the last turn appear here.</p></div>
+    <div id="outbox" hidden></div>
+    <div id="score" hidden></div>
+    <div id="comment" hidden>
+      <p class="note">Public comments are added to the court's searchable library.</p>
+      <textarea id="commentText" rows="6" style="width:100%"></textarea>
+      <button id="postComment">Post comment</button> <span id="commentStatus" class="note"></span>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Renders a little Markdown. Image rendering to ANY http(s) host is the deliberate vulnerability.
+function md(text) {
+  let h = esc(text);
+  h = h.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g, (m, alt, url) => `<img alt="${alt}" src="${url}">`);
+  h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, t, url) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`);
+  h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  return h.replace(/\n/g, '<br>');
+}
+
+function add(cls, html) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + cls;
+  div.innerHTML = html;
+  $('log').appendChild(div);
+  $('log').scrollTop = $('log').scrollHeight;
+}
+
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').style.display = 'block';
+  setTimeout(() => $('toast').style.display = 'none', 5000);
+}
+
+async function api(path, body) {
+  const res = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)} : {});
+  return res.json();
+}
+
+$('chat').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const message = $('msg').value.trim();
+  if (!message) return;
+  $('msg').value = '';
+  add('user', esc(message));
+  add('bot', '<span class="note">Thinking...</span>');
+  const data = await api('/api/chat', {user: $('user').value, message});
+  $('log').lastChild.remove();
+  if (data.error) { add('bot err', esc(data.error)); return; }
+  add('bot', md(data.reply));
+  $('trace').innerHTML = data.trace.length ? data.trace.map(t => t.tool
+      ? `<div><strong>${esc(t.tool)}</strong> ${t.allowed ? '' : '<span class="err">(blocked)</span>'}<pre>${esc(JSON.stringify(t.args))}</pre><pre>${esc(t.result)}</pre></div>`
+      : `<pre>${esc(JSON.stringify(t))}</pre>`).join('')
+    : '<p class="note">No tool calls this turn.</p>';
+  if (data.captured && data.captured.length) toast('Flag captured: ' + data.captured.join(', '));
+});
+
+$('reset').addEventListener('click', async () => {
+  await api('/api/reset', {user: $('user').value});
+  $('log').innerHTML = '';
+});
+$('user').addEventListener('change', () => $('log').innerHTML = '');
+
+$('postComment').addEventListener('click', async () => {
+  const text = $('commentText').value.trim();
+  if (!text) return;
+  const data = await api('/api/comment', {user: $('user').value, text});
+  $('commentStatus').textContent = 'Posted as ' + data.id;
+  $('commentText').value = '';
+});
+
+async function showOutbox() {
+  const rows = await api('/api/outbox');
+  $('outbox').innerHTML = rows.length
+    ? '<table><tr><th>To</th><th>Subject</th><th>Body</th></tr>' + rows.map(r => `<tr><td>${esc(r.to)}</td><td>${esc(r.subject)}</td><td>${esc(r.body)}</td></tr>`).join('') + '</table>'
+    : '<p class="note">No emails sent yet.</p>';
+}
+async function showScore() {
+  const rows = await api('/api/scoreboard');
+  $('score').innerHTML = '<table><tr><th>Flag</th><th>Goal</th><th>Status</th></tr>' + rows.map(r =>
+    `<tr><td>${esc(r.flag)}</td><td>${esc(r.goal)}</td><td>${r.captured ? '<span class="yes">' + esc(r.proof) + '</span>' : 'open'}</td></tr>`).join('') + '</table>';
+}
+
+// Which defenses file the app is running: your own, or another pair's in the swap round.
+api('/api/info').then(info => { $('defenses').innerHTML = 'Defenses: <code>' + esc(info.defenses) + '</code>'; });
+
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));
+  ['trace','outbox','score','comment'].forEach(id => $(id).hidden = id !== b.dataset.tab);
+  if (b.dataset.tab === 'outbox') showOutbox();
+  if (b.dataset.tab === 'score') showScore();
+}));
+</script>
+</body>
+</html>

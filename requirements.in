@@ -1,0 +1,13 @@
+# The packages the labs need, unpinned. Participants don't install this file: they install
+# requirements.txt, which pins the versions tested during prep, so every pair gets the
+# same reviewed packages. VS Code's Create Environment finds requirements.txt; this .in file
+# is named so that it doesn't.
+# If you change this file, regenerate requirements.txt from the repo root:
+#   uv pip compile requirements.in --universal --python-version 3.12 -o requirements.txt
+# No PyTorch needed: transformers is used only for tokenizers and chat templates.
+# The Day 3 demos run on the facilitator's laptop and have their own day3/demos/requirements.in.
+requests>=2.32       # Day 1 and Day 2
+python-dotenv>=1.0   # Day 1 and Day 2
+transformers>=4.46   # Day 1 tokenizer and chat templates
+jinja2>=3.1          # Day 1 chat templates
+ipykernel>=6.29      # runs the Day 1 notebook in VS Code

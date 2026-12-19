@@ -1,0 +1,19 @@
+.env
+*.keys.csv
+lab_log.jsonl
+logs/
+reports/
+out/
+__pycache__/
+.ipynb_checkpoints/
+.venv*/
+day2/swap/*
+!day2/swap/README.md
+day2/results/*
+!day2/results/README.md
+!day2/results/results_template.xlsx
+!day2/results/make_scoreboard.py
+!day2/results/make_results_template.py
+
+# Lab-machine USB tooling stays local (not part of the shared repo)
+usb/
