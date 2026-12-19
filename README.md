@@ -12,16 +12,16 @@ This repo has the labs, and a guide to running your own version: [`FACILITATING.
 
 ## What this workshop is, and isn't
 
-The primary inspiration is the [AI Security Bootcamp (AISB)](https://aisb.dev/), "a 7-day intensive program for senior security professionals, focused on frontier AI Security" (from its [curriculum repo](https://github.com/AI-Security-Bootcamp/aisb)). These labs follow AISB's topic order and README layout: the model first, then agents, then the supply chain and a threat-modeling review.
+The primary inspiration is the [AI Security Bootcamp (AISB)](https://aisb.dev/). These labs roughly follow AISB's topic order: the model first, then agents, then the supply chain and a threat-modeling review.
 
-This workshop isn't an attempt to replicate AISB, and it isn't a substitute for it. It has a different audience and a narrower goal: to introduce practical AI security and governance concepts to people with less experience than an AISB participant.
+This workshop isn't an attempt to replicate AISB, and it isn't a substitute for it. It has a different audience and a narrower goal: to introduce practical AI security and governance concepts to people with beginner-level AI security experience.
 
 | | AISB | This workshop |
 |---|---|---|
 | **For** | Senior security professionals | Engineers, security practitioners, architects, and consultants who are new to AI security. You need to be able to run Python in a notebook; the pre-reading covers the ML and security background |
-| **Focus** | Frontier AI security | Practical AI security and governance: the AI systems organizations build and buy today |
-| **Format** | 7 intensive days | Three 90-minute labs in pairs, each with 25 to 40 minutes of pre-reading |
-| **Hardware** | Includes GPU machines for some labs | A laptop and one capped API key per pair. Only the facilitator's Day 3 demos need a GPU |
+| **Focus** | Practical AI security and governance: the AI systems organizations build and buy today |
+| **Format** | Three 90-minute labs in pairs, each with 25 to 40 minutes of pre-reading |
+| **Hardware** | A laptop and one capped API key per pair. Only the facilitator's Day 3 demos need a GPU |
 
 **Practical, not frontier,** means the labs work on the kinds of AI most organizations deploy: a hosted model called through an API, an agent with tools and a document library, and open-weight models downloaded from a hub. You attack them, fix them in code, measure whether the fixes hold, and then review a client's AI program as a design review or an assessment, using the frameworks clients ask about: the OWASP Top 10 for LLM and agentic applications, MITRE ATLAS, the NIST AI RMF, and ISO/IEC 42001. Governance sits beside the security work: who owns the system, who approves it, and how you'd know the controls work. Topics that need deep ML or GPUs, such as model internals, training-data poisoning, and refusal removal, appear only as short facilitator demos on Day 3, to show why a model's own behavior isn't a reliable control.
 
