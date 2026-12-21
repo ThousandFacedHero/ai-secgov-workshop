@@ -1,6 +1,6 @@
-# Practical AI Security and Governance Workshop: Labs
+# Practical AI Security and Governance Workshop
 
-The hands-on labs from a three-day workshop that introduces practical AI security and governance to people who are new to them. Each day has a 90-minute lab for up to 20 people working in pairs. The workshop was first run in December 2026.
+A three-day, hands-on workshop that introduces practical AI security and governance to people who are new to them. Each day is a 90-minute lab for up to 20 people: in pairs on Days 1 and 2, and in groups of about six on Day 3. The workshop was first run in December 2026.
 
 | Day | Lab | Folder |
 |---|---|---|
@@ -8,7 +8,7 @@ The hands-on labs from a three-day workshop that introduces practical AI securit
 | 2 | Clerk Assistant, a deliberately vulnerable AI agent: break it, fix it, swap fixes, and measure the difference | `day2/` |
 | 3 | Facilitator demos (unsafe model files, a backdoored model, refusal ablation), then a capstone AI security review, governance included | `day3/` |
 
-This repo has the labs, and a guide to running your own version: [`FACILITATING.md`](FACILITATING.md). The talks that went with the labs aren't included; each lab's pre-reading covers the background it assumes. The court, its staff, Clerk Assistant, and E Corp in the scenarios are fictional.
+This repo has everything needed to run it: the three labs, and a guide to running your own version, [`FACILITATING.md`](FACILITATING.md). Each lab's pre-reading covers the background it assumes, and the notebooks explain each step as you go. The court, its staff, Clerk Assistant, and E Corp in the scenarios are fictional.
 
 ## What this workshop is, and isn't
 
@@ -20,7 +20,7 @@ This workshop isn't an attempt to replicate AISB, and it isn't a substitute for 
 |---|---|
 | **For** | Engineers, security practitioners, architects, and consultants who are new to AI security. You need to be able to run Python in a notebook; the pre-reading covers the ML and security background |
 | **Focus** | Practical AI security and governance: the AI systems organizations build and buy today |
-| **Format** | Three 90-minute labs in pairs, each with 25 to 40 minutes of pre-reading |
+| **Format** | Three 90-minute labs, each with 25 to 40 minutes of pre-reading. Pairs on Days 1 and 2, groups of about six on Day 3 |
 | **Hardware** | A laptop and one capped API key per pair. Only the facilitator's Day 3 demos need a GPU |
 
 **Practical, not frontier,** means the labs work on the kinds of AI most organizations deploy, not on securing frontier models or the labs that build them: a hosted model called through an API, an agent with tools and a document library, and open-weight models downloaded from a hub. You attack them, fix them in code, measure whether the fixes hold, and then review a client's AI program as a design review or an assessment, using the frameworks clients ask about: the OWASP Top 10 for LLM and agentic applications, MITRE ATLAS, the NIST AI RMF, and ISO/IEC 42001. Governance sits beside the security work: who owns the system, who approves it, and how you'd know the controls work. Topics that need deep ML or GPUs, such as model internals, training-data poisoning, and refusal removal, appear only as short facilitator demos on Day 3, to show why a model's own behavior isn't a reliable control.

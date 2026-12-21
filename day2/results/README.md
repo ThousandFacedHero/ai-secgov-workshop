@@ -4,7 +4,7 @@ The room keeps score in one shared workbook. At the debrief, a script turns it i
 
 | File | What it is |
 |---|---|
-| `results_template.xlsx` | The shared workbook. Upload a copy for each session |
+| `results_template.xlsx` | The shared workbook. Upload a fresh copy each time you run the lab |
 | `make_scoreboard.py` | Reads the filled-in workbook and writes `scoreboard.html`. Needs only Python |
 | `make_results_template.py` | Rebuilds the template, if you change its layout. Needs `openpyxl` |
 
@@ -12,7 +12,7 @@ Anything else in this folder (downloaded workbooks, generated pages) is ignored 
 
 ## Before the lab
 
-1. Upload `results_template.xlsx` somewhere the whole room can edit it at the same time, and share an edit link. The original run used Excel for the web; the scoreboard script reads the workbook downloaded as .xlsx.
+1. Upload `results_template.xlsx` somewhere the whole room can edit it at the same time, and share an edit link. Excel for the web works; whatever you use, the scoreboard script reads the workbook downloaded as .xlsx.
 2. On the **Pairs** sheet, fill in team names (or let pairs pick one at setup) and people. **Attacks pair** is the swap ring: pair 1 attacks pair 2, and the last pair attacks pair 1. With fewer than 10 pairs, delete the extra rows, and point the last pair at pair 1 on both **Pairs** and **Swap**.
 3. Tell each pair its number. For the swap, label one USB stick per pair ("Pair 1", "Pair 2", ...), or use a shared folder or chat instead. In the swap, each pair puts its `defenses.py` on its own stick and gives it to the pair that attacks it, which hands it back with its attacks.
 4. Preview the scoreboard with made-up results, to check it on the projector:

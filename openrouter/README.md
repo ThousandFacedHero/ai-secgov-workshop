@@ -1,6 +1,6 @@
 # OpenRouter Setup for the Labs
 
-OpenRouter is the primary model host for all three labs. Participants get one capped, expiring key per pair; the facilitator keeps the only management key. The facilitator's laptop runs the Day 3 demos.
+OpenRouter hosts the lab model for Days 1 and 2. Day 3 makes no model calls: its demos run on the facilitator's laptop. Participants get one capped, expiring key per pair; the facilitator keeps the only management key.
 
 **Sizing:** labs are capped at 20 people, so 10 pairs plus one facilitator key.
 
@@ -26,7 +26,7 @@ OpenRouter is the primary model host for all three labs. Participants get one ca
    ```
    Choose a chat model with logprobs and tools support on more than one provider, and a tokenizer repo on Hugging Face that isn't gated. Add it to the allowlist in step 6.
 
-   Then find a provider that continues an assistant prefill: some start a fresh answer instead. Run `probe` with `--prefill-provider <name>` for each provider that `endpoints` lists (it needs a key, see below), and put the first one that passes in `LAB_PREFILL_PROVIDER` in `../.env.example`. For `qwen/qwen3-235b-a22b-2507` on Nov 23, DeepInfra passed and Parasail and Venice didn't. No provider returned logprobs and continued a prefill in the same request, which is why the Day 1 lab uses them separately.
+   Then find a provider that continues an assistant prefill: some start a fresh answer instead. Run `probe` with `--prefill-provider <name>` for each provider that `endpoints` lists (it needs a key, see below), and put the first one that passes in `LAB_PREFILL_PROVIDER` in `../.env.example`. For `qwen/qwen3-235b-a22b-2507` on Nov 23, 2026, DeepInfra passed and Parasail and Venice didn't. No provider returned logprobs and continued a prefill in the same request, which is why the Day 1 lab uses them separately.
 
 ## Before each lab day (Days 1 and 2)
 

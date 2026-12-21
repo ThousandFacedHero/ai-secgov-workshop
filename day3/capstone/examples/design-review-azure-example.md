@@ -169,7 +169,7 @@ Not applicable to a design review. Section 6 lists the tests the build must pass
 
 ---
 
-## Readout slides (4 minutes, then 1 minute of questions)
+## Readout (4 minutes, then 1 minute of questions)
 
 1. **Data flow and trifecta.** The flow from section 3 with its six trust boundaries, the tenant boundary inside the E Corp platform marked. All three legs present in staff sessions.
 2. **Top 3 findings.** F1 shared logs and cache across tenants (Critical, AML.T0057); F2 trifecta through e-filings and email (Critical, AML.T0051.001, AML.T0053); F3 sealed access not enforced in code (Critical, AML.T0057).

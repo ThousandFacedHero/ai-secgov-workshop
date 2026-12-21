@@ -11,8 +11,8 @@ The path from cloning this repo to running all three labs. Each folder's README 
 | **Your own copy of the repo** | A fork or copy you can edit. Participants copy `.env.example` from it, so your model settings go there |
 | **Participant laptops** | Windows, macOS, or Linux, with Python 3.12 or newer and VS Code. No GPU. Setup downloads the Day 1 tokenizer from Hugging Face |
 | **A demo laptop (Day 3)** | One NVIDIA GPU with 8 GB, for the demo notebooks. Demo 1 needs no GPU. Without one, the notebooks fall back to the CPU, which is much slower; training demos 2 and 2b on a CPU hasn't been timed. Run them during prep and keep screenshots, or walk the room through the notebooks' text and code |
-| **Day 2 extras** | A way to pass a file between pairs for the swap (the original run used one labeled USB stick per pair), and a shared workbook the room can edit, for the scoreboard |
-| **Talks** | Not included. Each lab's pre-reading covers the background that lab assumes |
+| **Day 2 extras** | A way to pass a file between pairs for the swap (for example, one labeled USB stick per pair, or a shared folder), and a shared workbook the room can edit, for the scoreboard |
+| **Background material** | Nothing to present. Each lab's pre-reading covers the background that lab assumes, and the notebooks explain each step |
 
 ## Before the workshop
 
@@ -40,7 +40,7 @@ The path from cloning this repo to running all three labs. Each folder's README 
 
 | Day | Notes for the facilitator |
 |---|---|
-| 1 | Pairs paste their key into `.env` and work through `day1/day1_lab.ipynb`. Solutions are in `day1/solutions/` |
+| 1 | Pairs paste their key into `.env` and work through `day1/day1_lab.ipynb`. Its first cell has the part times, and it ends with a 5-minute debrief where pairs share a finding. Solutions are in `day1/solutions/`. **At the end of Day 1, point pairs to [Day 2's pre-reading](day2/README.md#pre-reading-about-25-minutes)** |
 | 2 | Tell each pair its number at the start. Follow the phase times in the README's lab plan. At the debrief, turn the workbook into a scoreboard with `day2/results/make_scoreboard.py`. **At the end of Day 2, assign the Day 3 groups and modes** (below), so groups can do the pre-reading |
 | 3 | The [lab plan](day3/README.md#lab-plan-90-minutes): demos 1, 2 and 3 (15 minutes), 50 minutes to fill in the template, then readouts of 4 minutes plus 1 minute of questions per group. Share `day3/capstone/examples/` after the readouts |
 
@@ -58,6 +58,7 @@ Each member takes one of six roles, listed in [`day3/README.md`](day3/README.md#
 - **Fewer pairs:** create fewer keys (`provision.py create --pairs N`), delete the extra rows in the results workbook, and close the swap ring at your last pair. The workbook template has rows for up to 10 pairs (`PAIRS` in `day2/results/make_results_template.py`).
 - **An odd number of people:** make one trio. It works as one pair, with one key.
 - **More than 20 people:** the labs are sized for 20. Run more sessions, or raise `--pairs`, the workspace budget, and `PAIRS` in the workbook template together.
+- **Laptops you provide:** do the participant [Setup](README.md#setup-once-for-all-the-labs) on each one beforehand, through `check_setup.py`. Participants then start at step 7.
 - **Remote or hybrid:** pass the Day 2 swap files through a shared folder or chat instead of USB sticks, and screen-share the Day 3 demos.
 - **Dates:** set key expiry per day with `--expires`. The law and framework statuses in `day3/capstone/cheat-sheet.md` are as of November 2026: re-check them before your run.
 

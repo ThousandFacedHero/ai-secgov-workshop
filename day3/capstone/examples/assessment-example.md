@@ -170,7 +170,7 @@ Trust boundaries: (1) the browser to the pilot VM; (2) the VM to the model provi
 
 ---
 
-## Readout slides (4 minutes, then 1 minute of questions)
+## Readout (4 minutes, then 1 minute of questions)
 
 1. **Data flow and trifecta.** The flow from section 3 with its five trust boundaries. All three legs present, and both exits proven on Day 2.
 2. **Top 3 findings.** F1 sealed cases to the public (Critical, AML.T0057); F2 data out through email and images (Critical, AML.T0053); F3 instructions in public comments (Critical, AML.T0051.001). One `scan.py` rate on each.

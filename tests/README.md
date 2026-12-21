@@ -12,7 +12,7 @@ Day 3 has no participant code, so it has no solutions to test.
 
 ## Before you run
 
-1. **Use a dedicated test key** with a small cap (for example $2) that expires today. Create it in OpenRouter in the workshop workspace, or with `provision.py create --prefix test --pairs 1 --limit 2 ...`. Never paste a key into a chat, an email, or a chat message.
+1. **Use a dedicated test key** with a small cap (for example $2) that expires today. Create it in OpenRouter in the workshop workspace, or with `provision.py create --prefix test --pairs 1 --limit 2 ...`. Never paste a key into a chat or an email.
 2. Put the key in `.env` at the repo root, the settings file all the labs share (copied from `.env.example`, and already excluded from git). Both tests read `LAB_API_KEY` and `LAB_MODEL`; the Day 1 test also reads `LAB_TOKENIZER_ID`.
 3. Activate the repo-root `.venv` from the participant setup (see **Setup** in the repo README), so the tests use the same packages as the labs.
 
